@@ -8,6 +8,16 @@ TheFireKahuna의 equalizerAPO64 트리에서 포크된 뒤(마지막 업스트�
 
 ## Unreleased
 
+- **고차 바이쿼드 필터.** 올패스를 제외한 모든 BiQuad 타입이 이제 `Order`
+  토큰(1–16)을 받습니다. `Filter: ON HP Fc 30 Hz Order 4`는 섹션 캐스케이드로
+  만든 24 dB/oct 하이패스입니다. 명시적인 Q/대역폭이 없는 캐스케이드는 섹션에
+  버터워스 Q 값을 분배해 Fc를 전체 필터의 -3 dB 지점으로 유지하고, 명시적인 Q는
+  모든 섹션에서 쓰이며, 게인 타입 필터는 게인을 섹션에 나눠서 캐스케이드 전체가
+  쓰인 게인만큼 피크를 만듭니다. dB/oct 기울기로 쓴 로우패스/하이패스
+  (`ON LP 24dB Fc 100 Hz`)는 기울기를 차수로 해석합니다. Editor의 필터 행에는
+  Order 스핀박스가 생겼고, 픽커에는 계수 줄을 만드는 "Higher-order IIR filter"
+  템플릿이 생겼습니다. 올패스는 기존의 `Order 1` / `Order 2` 어휘를 유지합니다.
+  ([evoeram/equalizerAPO64](https://github.com/evoeram/equalizerAPO64))
 - **Liveprog: EEL 스크립트 필터.** 새 `Liveprog:` 필터는 선택한 채널에서 EEL
   ("liveprog") 스크립트를 실행합니다. 스크립트의 `@sample` 절이 프레임마다
   `spl0..splN` 표본을 처리하고, 선택인 `@init` 절은 불러올 때 한 번 실행되며,

@@ -14,6 +14,18 @@ tags are clean `vX.Y.Z` names. Installers for every version are on the
 
 ## Unreleased
 
+- **Higher-order biquad filters.** Every BiQuad filter type except the
+  all-pass now accepts an `Order` token (1-16): `Filter: ON HP Fc 30 Hz
+  Order 4` is a 24 dB/oct high pass built as a cascade of sections. A cascade
+  without an explicit Q/bandwidth spreads Butterworth section Q factors so Fc
+  stays the -3 dB point; an explicit Q is used by every section, and
+  gain-type filters split their gain so the cascade peaks at the written
+  gain. A low-pass or high-pass written with a dB/oct slope (`ON LP 24dB Fc
+  100 Hz`) maps the slope to the order. The Editor's filter row gained an
+  Order spin box, and the picker gained a "Higher-order IIR filter" template
+  for the coefficient line. The all-pass keeps its `Order 1` / `Order 2`
+  vocabulary.
+  ([evoeram/equalizerAPO64](https://github.com/evoeram/equalizerAPO64))
 - **Liveprog: EEL script filters.** A new `Liveprog:` filter runs an EEL
   ("liveprog") script on the selected channels: the script's `@sample` section
   processes the samples in `spl0..splN` once per frame, an optional `@init`
